@@ -22,6 +22,7 @@ class EngineerSerializer(serializers.ModelSerializer):
         model = Engineer
         fields = [
             'id',
+            'user_id',
             'full_name',
             'phone',
             'address',
