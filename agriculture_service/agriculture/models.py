@@ -3,6 +3,11 @@ from django.db import models
 
 
 class Farmer(models.Model):
+    user_id = models.PositiveBigIntegerField(
+        unique=True,
+        null=True,
+        blank=True
+    )
     full_name = models.CharField(max_length=100)
     phone = models.CharField(max_length=20)
     address = models.CharField(max_length=200)
@@ -13,6 +18,11 @@ class Farmer(models.Model):
 
 
 class Engineer(models.Model):
+    user_id = models.PositiveBigIntegerField(
+        unique=True,
+        null=True,
+        blank=True
+    )
     full_name = models.CharField(max_length=100)
     phone = models.CharField(max_length=20)
     address = models.CharField(max_length=200)
