@@ -136,7 +136,7 @@ REST_FRAMEWORK = {
     ],
 }
 SIMPLE_JWT = {
-    'SIGNING_KEY': 'django-insecure-3&1v82m1@wkjwm+h%)g^=!^dh!*icj%9!-0m!5p!f=16*1_51o',
+    'SIGNING_KEY': '8yEctXPoDZDu0nsKKwh-ouNZc2bBbww6xqRPn4u7_p8XDFoL2AjOxxyyCaLmcGat-8iSn4qsqYwwDa1nIMO8yg',
     'ALGORITHM': 'HS256',
     'AUTH_HEADER_TYPES': ('Bearer',),
 }

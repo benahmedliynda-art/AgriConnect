@@ -20,7 +20,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-+0@8e0xk5__ci!_fcvg_e3^czr_0)e!v11z+45jbfqits9(63c'
+SECRET_KEY = 'django-insecure-3&1v82m1@wkjwm+h%)g^=!^dh!*icj%9!-0m!5p!f=16*1_51o'
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'agriculture',
     'rest_framework',
     'corsheaders',
+    'rest_framework_simplejwt',
 ]
 
 MIDDLEWARE = [
@@ -133,3 +134,31 @@ CORS_ALLOWED_ORIGINS = [
     "http://127.0.0.1:5500",
     "http://localhost:5500",
 ]
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
+    ],
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.IsAuthenticated',
+    ],
+}
+SIMPLE_JWT = {
+    'ALGORITHM': 'HS256',
+    'SIGNING_KEY': '8yEctXPoDZDu0nsKKwh-ouNZc2bBbww6xqRPn4u7_p8XDFoL2AjOxxyyCaLmcGat-8iSn4qsqYwwDa1nIMO8yg',
+    'AUTH_HEADER_TYPES': ('Bearer',),
+}
+SIMPLE_JWT = {
+        'ALGORITHM': 'HS256',
+        'SIGNING_KEY': '8yEctXPoDZDu0nsKKwh-ouNZc2bBbww6xqRPn4u7_p8XDFoL2AjOxxyyCaLmcGat-8iSn4qsqYwwDa1nIMO8yg',                 
+	'AUTH_HEADER_TYPES': ('Bearer',),
+        'USER_ID_FIELD': 'id',
+        'USER_ID_CLAIM': 'user_id',
+}
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+    'rest_framework_simplejwt.authentication.JWTStatelessUserAuthentication',
+],
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.IsAuthenticated',
+    ],
+}

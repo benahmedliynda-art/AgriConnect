@@ -143,5 +143,7 @@ SIMPLE_JWT = {
     'REFRESH_TOKEN_LIFETIME': timedelta(days=1),
     'ROTATE_REFRESH_TOKENS': True,
     'BLACKLIST_AFTER_ROTATION': True,
+    'SIGNING_KEY': '8yEctXPoDZDu0nsKKwh-ouNZc2bBbww6xqRPn4u7_p8XDFoL2AjOxxyyCaLmcGat-8iSn4qsqYwwDa1nIMO8yg',
+    'ALGORITHM': 'HS256',
     'AUTH_HEADER_TYPES': ('Bearer',),
 }

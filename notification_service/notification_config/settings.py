@@ -127,3 +127,17 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework_simplejwt.authentication.JWTStatelessUserAuthentication',
+    ],
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.IsAuthenticated',
+    ],
+}
+
+SIMPLE_JWT = {
+    'ALGORITHM': 'HS256',
+    'SIGNING_KEY': '8yEctXPoDZDu0nsKKwh-ouNZc2bBbww6xqRPn4u7_p8XDFoL2AjOxxyyCaLmcGat-8iSn4qsqYwwDa1nIMO8yg',
+    'AUTH_HEADER_TYPES': ('Bearer',),
+}
