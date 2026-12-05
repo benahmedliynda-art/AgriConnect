@@ -80,4 +80,40 @@ class EngineerOnlyView(APIView):
             "role": request.user.role
         })
 class CustomTokenObtainPairView(TokenObtainPairView):
-    serializer_class = CustomTokenObtainPairSerializer    
+    serializer_class = CustomTokenObtainPairSerializer   
+
+from django.shortcuts import get_object_or_404
+from .models import User
+
+
+
+import os
+from django.http import JsonResponse
+from django.views import View
+from django.shortcuts import get_object_or_404
+from .models import User
+
+
+class EngineerVerificationView(View):
+    def get(self, request, user_id):
+        expected_token = os.environ.get('INTERNAL_SERVICE_TOKEN')
+        received_token = request.headers.get('X-Internal-Service-Token')
+
+        if not expected_token or received_token != expected_token:
+            return JsonResponse(
+                {'error': 'Unauthorized service'},
+                status=401
+            )
+
+        user = get_object_or_404(
+            User,
+            id=user_id,
+            role='engineer'
+        )
+
+        return JsonResponse({
+            'id': user.id,
+            'username': user.username,
+            'role': user.role,
+            'is_engineer': True
+        })

@@ -1,4 +1,4 @@
-
+from .views import EngineerVerificationView
 from django.urls import path
 
 from .views import (
@@ -21,4 +21,5 @@ urlpatterns = [
 
     path('farmer-only/', FarmerOnlyView.as_view(), name='farmer_only'),
     path('engineer-only/', EngineerOnlyView.as_view(), name='engineer_only'),
+    path('engineers/<int:user_id>/', EngineerVerificationView.as_view(), name='engineer_verification'),
 ]
