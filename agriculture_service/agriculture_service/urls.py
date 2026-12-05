@@ -19,7 +19,10 @@ from django.contrib import admin
 from django.urls import path, include
 from rest_framework.routers import DefaultRouter
 from agriculture.views import FarmerViewSet, EngineerViewSet, FarmViewSet ,SpecialtyViewSet 
+from django.http import JsonResponse
 
+def health(request):
+    return JsonResponse({"status": "ok"})
 
 router = DefaultRouter()
 router.register('farmers', FarmerViewSet)
@@ -30,4 +33,5 @@ router.register('specialties', SpecialtyViewSet)
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/', include(router.urls)),
+    path('health/', health),
 ]

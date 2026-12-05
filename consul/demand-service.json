@@ -1,0 +1,14 @@
+
+{
+  "service": {
+    "name": "demand-service",
+    "id": "demand-service-1",
+    "address": "host.docker.internal",
+    "port": 8005,
+    "check": {
+      "http": "http://host.docker.internal:8005/health/",
+      "interval": "10s",
+      "timeout": "5s"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+
+{
+  "service": {
+    "name": "auth-service",
+    "id": "auth-service-1",
+    "address": "host.docker.internal",
+    "port": 8000,
+    "check": {
+    "http": "http://host.docker.internal:8000/health/",
+    "interval": "10s",
+    "timeout": "5s"
+}
+  }
+}

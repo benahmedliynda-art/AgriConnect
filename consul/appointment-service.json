@@ -1,0 +1,14 @@
+
+{
+  "service": {
+    "name": "appointment-service",
+    "id": "appointment-service-1",
+    "address": "host.docker.internal",
+    "port": 8003,
+    "check": {
+      "http": "http://host.docker.internal:8003/health/",
+      "interval": "10s",
+      "timeout": "5s"
+    }
+  }
+}
