@@ -1,7 +1,6 @@
 
-
-import os
 import requests
+from .consul_client import discover_service
 
 from rest_framework import viewsets
 from rest_framework.permissions import IsAuthenticated
@@ -43,13 +42,17 @@ class ResponseViewSet(viewsets.ModelViewSet):
         if not demand_id:
             raise ValidationError("A demand ID is required.")
 
-        demand_url = os.getenv(
-            'DEMAND_SERVICE_URL',
-            'http://127.0.0.1:8005'
-        )
+        # Discover Demand Service through Consul
+        try:
+            demand_url = discover_service("demand-service")
+        except Exception:
+            raise APIException(
+                "Demand Service could not be discovered through Consul."
+            )
 
         authorization = self.request.headers.get('Authorization')
 
+        # Retrieve demand information
         try:
             demand_response = requests.get(
                 f"{demand_url}/api/demands/{demand_id}/",
@@ -94,9 +97,10 @@ class ResponseViewSet(viewsets.ModelViewSet):
             'notification_type': 'response'
         }
 
+        # Publish notification through RabbitMQ
         try:
             publish_response_notification(notification_data)
-        except Exception as error:
+        except Exception:
             raise APIException(
                 "Response saved, but notification could not be sent."
             )
