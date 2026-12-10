@@ -1,0 +1,9 @@
+{% extends 'agri/base_app.html' %}{% load static %}
+{% block title %}Mes rendez-vous{% endblock %}
+{% block css %}<link rel="stylesheet" href="{% static 'css/appointments.css' %}">{% endblock %}
+{% block content %}
+<div class="phead"><div><h1>Mes rendez-vous</h1><p>Vos prochains rendez-vous</p></div><img src="{% static 'assets/images/b-rdv.jpg' %}" alt=""></div>
+<p class="sub">Exemple de présentation : ce module n'a pas encore d'API.</p>
+<details class="lrow rd"><summary><span class="ci">📅</span><span class="g"><b>20/04/2025 à 10:00</b><br><small>Avec Dr. Fatima Zahra</small></span><span class="tag done">Confirmé</span><span class="v">Voir ›</span></summary><p>Pour modifier ce rendez-vous, contactez l'ingénieur.</p></details>
+<details class="lrow rd"><summary><span class="ci">📅</span><span class="g"><b>28/04/2025 à 14:00</b><br><small>Avec Dr. Ahmed Benali</small></span><span class="tag wait">En attente</span><span class="v">Voir ›</span></summary><p>Pour modifier ce rendez-vous, contactez l'ingénieur.</p></details>
+{% endblock %}

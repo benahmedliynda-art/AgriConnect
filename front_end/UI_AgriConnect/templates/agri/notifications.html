@@ -1,0 +1,10 @@
+{% extends 'agri/base_app.html' %}{% load static %}
+{% block title %}Notifications{% endblock %}
+{% block css %}<link rel="stylesheet" href="{% static 'css/notifications.css' %}">{% endblock %}
+{% block content %}
+<div class="phead"><div><h1>Mes notifications</h1><p>Restez informé en temps réel</p></div><img src="{% static 'assets/images/b-notif.jpg' %}" alt=""></div>
+<p class="sub">Exemple de présentation : ce module n'a pas encore d'API.</p>
+<div class="lrow nr unread"><span class="ci">🔔</span><span class="g"><b>Nouvelle recommandation disponible</b><br><small>15/04/2025</small></span></div>
+<div class="lrow nr unread"><span class="ci">✅</span><span class="g"><b>Votre demande a été répondue</b><br><small>12/04/2025</small></span></div>
+<div class="lrow nr"><span class="ci">📅</span><span class="g"><b>Rendez-vous confirmé</b><br><small>10/04/2025</small></span></div>
+{% endblock %}

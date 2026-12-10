@@ -1,0 +1,13 @@
+{% extends 'agri/base_app.html' %}{% load static %}
+{% block title %}Tableau de bord ingénieur{% endblock %}
+{% block css %}<link rel="stylesheet" href="{% static 'css/engineer-dashboard.css' %}">{% endblock %}
+{% block content %}
+<div class="prof ed"><div><h1>Bonjour {{ current_user.name }} 🌞</h1><p class="sub">Voici votre espace ingénieur</p>
+<div class="grid3"><div class="stat"><span class="ic">📥</span><b>{{ demands|length }}</b><small>Demandes reçues</small></div><div class="stat"><span class="ic">💡</span><b>—</b><small>Recommandations</small></div><div class="stat"><span class="ic">📅</span><b>—</b><small>Rendez-vous</small></div></div>
+<h2 id="demandes">Demandes récentes</h2><div class="tw"><table><tr><th>#</th><th>Agriculteur</th><th>Sujet</th><th>Date</th><th>Statut</th><th>Actions</th></tr>
+{% for d in demands %}<tr><td>{{ forloop.counter }}</td><td>{{ d.farmer_name }}</td><td>{{ d.title }}<br><small>{{ d.description|truncatechars:80 }}</small></td><td>{{ d.created_at|date:"d/m/Y" }}</td><td><span class="tag {{ d.status_class }}">{{ d.status_label }}</span></td>
+<td>{% if d.status == 'pending' %}<form method="post" action="{% url 'demand_status' d.id %}" style="display:inline">{% csrf_token %}<input type="hidden" name="status" value="accepted"><button class="btn sm p">Accepter</button></form> <form method="post" action="{% url 'demand_status' d.id %}" style="display:inline">{% csrf_token %}<input type="hidden" name="status" value="rejected"><button class="btn sm" data-confirm="Refuser cette demande ?">Refuser</button></form>{% else %}—{% endif %}</td></tr>
+{% empty %}<tr><td colspan="6">Aucune demande reçue pour le moment.</td></tr>{% endfor %}
+</table></div></div>
+<img class="wom" src="{% static 'assets/images/eng-woman.jpg' %}" alt="Ingénieure dans un champ"></div>
+{% endblock %}

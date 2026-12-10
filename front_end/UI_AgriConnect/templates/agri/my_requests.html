@@ -1,0 +1,10 @@
+{% extends 'agri/base_app.html' %}{% load static %}
+{% block title %}Mes demandes{% endblock %}
+{% block css %}<link rel="stylesheet" href="{% static 'css/my-requests.css' %}">{% endblock %}
+{% block content %}
+<div class="phead"><div><h1>Mes demandes</h1><p>Suivez l'état de vos demandes</p></div><img src="{% static 'assets/images/b-demandes.jpg' %}" alt=""></div>
+<div class="tw"><table><tr><th>#</th><th>Sujet</th><th>Ingénieur</th><th>Date</th><th>Statut</th></tr>
+{% for d in demands %}<tr><td>{{ forloop.counter }}</td><td>{{ d.title }}</td><td>{{ d.engineer_name }}</td><td>{{ d.created_at|date:"d/m/Y" }}</td><td><span class="tag {{ d.status_class }}">{{ d.status_label }}</span></td></tr>
+{% empty %}<tr><td colspan="5">Vous n'avez encore envoyé aucune demande. <a href="{% url 'send_request' %}">Envoyer une demande</a></td></tr>{% endfor %}
+</table></div>
+{% endblock %}

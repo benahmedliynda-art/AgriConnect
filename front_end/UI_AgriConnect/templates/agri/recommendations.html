@@ -1,0 +1,9 @@
+{% extends 'agri/base_app.html' %}{% load static %}
+{% block title %}Mes recommandations{% endblock %}
+{% block css %}<link rel="stylesheet" href="{% static 'css/recommendations.css' %}">{% endblock %}
+{% block content %}
+<div class="phead"><div><h1>Mes recommandations</h1><p>Les conseils de vos ingénieurs</p></div><img src="{% static 'assets/images/b-reco.jpg' %}" alt=""></div>
+<p class="sub">Exemple de présentation : ce module n'a pas encore d'API.</p>
+<div class="lrow"><img class="th" src="{% static 'assets/images/thumb-field.jpg' %}" alt=""><div class="g"><b>Utilisation du purin d'ortie contre les pucerons</b><br><small>15/04/2025</small></div></div>
+<div class="lrow"><img class="th" src="{% static 'assets/images/thumb-greenhouse.jpg' %}" alt=""><div class="g"><b>Bonnes pratiques d'irrigation en été</b><br><small>12/04/2025</small></div></div>
+{% endblock %}

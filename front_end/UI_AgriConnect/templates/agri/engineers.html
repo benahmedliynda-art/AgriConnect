@@ -1,0 +1,13 @@
+{% extends 'agri/base_app.html' %}{% load static %}
+{% block title %}Rechercher des ingénieurs{% endblock %}
+{% block css %}<link rel="stylesheet" href="{% static 'css/engineers.css' %}">{% endblock %}
+{% block content %}
+<div class="phead"><div><h1>Rechercher un ingénieur agricole</h1><p>Trouvez l'ingénieur adapté à vos besoins</p></div></div>
+<form method="get">
+<div class="filters"><label class="sr" for="q">Rechercher</label><input id="q" name="q" value="{{ q }}" placeholder="🔍 Rechercher par nom ou spécialité…"><button class="btn p" id="go">Rechercher</button></div>
+<div class="filters"><label class="sr" for="spec">Spécialité</label><select id="spec" name="spec" onchange="this.form.submit()"><option value="">Toutes les spécialités</option>{% for s in specialties %}<option value="{{ s }}"{% if s == spec %} selected{% endif %}>{{ s }}</option>{% endfor %}</select>
+<label class="sr" for="loc">Localisation</label><select id="loc" name="loc" onchange="this.form.submit()"><option value="">Localisation</option>{% for l in locations %}<option value="{{ l }}"{% if l == loc %} selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+</form>
+<div class="grid3" id="list">{% for e in engineers %}<article class="card ec"><img src="{% static 'assets/images/' %}{{ e.avatar }}" alt="{{ e.full_name }}"><h3>{{ e.full_name }}</h3><small>{{ e.specialty_names|join:", "|default:"Spécialité non renseignée" }}</small><p>📍 {{ e.address }}</p><a class="btn p full" href="{% url 'engineer_profile' e.id %}">Voir profil</a></article>{% endfor %}</div>
+{% if not engineers %}<p id="empty" class="card">Aucun ingénieur ne correspond à votre recherche. Essayez une autre spécialité.</p>{% endif %}
+{% endblock %}

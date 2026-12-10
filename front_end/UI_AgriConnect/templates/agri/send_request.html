@@ -1,0 +1,13 @@
+{% extends 'agri/base_app.html' %}{% load static %}
+{% block title %}Envoyer une demande{% endblock %}
+{% block css %}<link rel="stylesheet" href="{% static 'css/send-request.css' %}">{% endblock %}
+{% block content %}
+<div class="prof"><div class="card pc"><h1>Envoyer une demande d'aide</h1><p class="sub">Décrivez votre problème en détail</p>
+{% for e in errors %}<p class="err">{{ e }}</p>{% endfor %}
+<form id="reqForm" method="post" enctype="multipart/form-data" novalidate>{% csrf_token %}
+<label for="eng">Sélectionner un ingénieur *</label><select id="eng" name="engineer_id"><option value="">— Choisir —</option>{% for e in engineers %}<option value="{{ e.user_id }}"{% if selected == e.user_id|stringformat:"s" %} selected{% endif %}>{{ e.full_name }}{% if e.specialty_names %} ({{ e.specialty_names|join:", " }}){% endif %}</option>{% endfor %}</select>
+<label for="sub">Sujet de la demande *</label><input id="sub" name="title" value="{{ title }}" placeholder="Ex : Maladie des tomates…" required><div class="err"></div>
+<label for="desc">Description détaillée *</label><textarea id="desc" name="description" rows="5" placeholder="Décrivez votre problème…" required>{{ description }}</textarea><div class="err"></div>
+<label for="img">Joindre une photo (optionnel)</label><input id="img" name="image" type="file" accept="image/*">
+<button class="btn p full" style="margin-top:14px">Envoyer la demande</button></form></div><div class="pic" role="img" aria-label="Jeune plante"></div></div>
+{% endblock %}
