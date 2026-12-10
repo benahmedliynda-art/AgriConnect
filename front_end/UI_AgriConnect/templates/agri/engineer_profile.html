@@ -1,0 +1,10 @@
+{% extends 'agri/base_app.html' %}{% load static %}
+{% block title %}Profil ingénieur{% endblock %}
+{% block css %}<link rel="stylesheet" href="{% static 'css/engineer-profile.css' %}">{% endblock %}
+{% block content %}
+<a href="{% url 'engineers' %}" class="back">← Retour</a>
+<div class="prof"><div class="card pc"><img class="av" src="{% static 'assets/images/eng-profile.png' %}" alt="{{ engineer.full_name }}"><div><h1>{{ engineer.full_name }}</h1><p class="sub">Ingénieur agricole</p>
+<p>{% for s in engineer.specialty_names %}<span class="tag">{{ s }}</span> {% empty %}<span class="tag">Spécialité non renseignée</span>{% endfor %}</p></div>
+<div class="ab"><h2>Contact</h2><p>📍 {{ engineer.address }}<br>📞 {{ engineer.phone }}</p>
+{% if engineer.user_id %}<a class="btn p" href="{% url 'send_request' %}?engineer={{ engineer.user_id }}">🔍 Choisir cet ingénieur</a>{% else %}<p class="sub">Cet ingénieur n'a pas encore de compte actif.</p>{% endif %}</div></div><div class="pic" role="img" aria-label="Jeune plante"></div></div>
+{% endblock %}

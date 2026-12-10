@@ -1,0 +1,8 @@
+{% extends 'agri/base_app.html' %}{% load static %}
+{% block title %}Tableau de bord{% endblock %}
+{% block css %}<link rel="stylesheet" href="{% static 'css/farmer-dashboard.css' %}">{% endblock %}
+{% block content %}
+<h1>Bonjour {{ current_user.first_name }} ! 🌞</h1><p class="sub">Bienvenue sur votre espace agriculteur</p>
+<div class="grid3"><div class="stat"><span class="ic">🚜</span><b>{{ nb_demands }}</b><small>Mes demandes</small></div><div class="stat"><span class="ic">🔔</span><b>{{ unread_notifications|default:0 }}</b><small>Non lues</small></div><div class="stat"><span class="ic">📅</span><b>{{ nb_appointments }}</b><small>Rendez-vous</small></div></div>
+<h2>Accès rapide</h2><div class="grid4"><a class="tile" href="{% url 'engineers' %}"><span>🔍</span>Rechercher un ingénieur</a><a class="tile" href="{% url 'send_request' %}"><span>✉️</span>Envoyer une demande</a><a class="tile" href="{% url 'appointments' %}"><span>📅</span>Mes rendez-vous</a><a class="tile" href="{% url 'recommendations' %}"><span>💡</span>Mes conseils</a></div>
+{% endblock %}

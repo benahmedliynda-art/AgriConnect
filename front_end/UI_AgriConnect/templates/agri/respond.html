@@ -1,0 +1,15 @@
+{% extends 'agri/base_app.html' %}{% load static %}
+{% block title %}Répondre à une demande{% endblock %}
+{% block css %}<link rel="stylesheet" href="{% static 'css/send-request.css' %}">{% endblock %}
+{% block content %}
+<div class="prof"><div class="card pc"><h1>Répondre à la demande</h1>
+<p class="sub">{{ farmer }} — <b>{{ demand.title }}</b></p>
+<p>{{ demand.description }}</p>
+{% if demand.image %}<p><a href="{{ demand.image }}" target="_blank" rel="noopener">Voir la photo</a></p>{% endif %}
+{% for e in errors %}<p class="err">{{ e }}</p>{% endfor %}
+<form method="post" novalidate>{% csrf_token %}
+<label for="content">Votre réponse *</label><textarea id="content" name="content" rows="5" required placeholder="Diagnostic, explications…">{{ content }}</textarea>
+<label for="reco">Recommandation (optionnel)</label><textarea id="reco" name="recommendation" rows="3" placeholder="Traitement conseillé, bonnes pratiques…">{{ recommendation }}</textarea>
+<button class="btn p full" style="margin-top:14px">Envoyer la réponse</button></form>
+<p class="sub" style="margin-top:10px">L'agriculteur recevra une notification.</p></div><div class="pic" role="img" aria-label="Jeune plante"></div></div>
+{% endblock %}

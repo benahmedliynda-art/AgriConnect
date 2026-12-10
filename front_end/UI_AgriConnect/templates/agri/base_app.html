@@ -1,0 +1,9 @@
+{% load static %}<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}{% endblock %} – AgriConnect</title>
+<link rel="stylesheet" href="{% static 'css/shared.css' %}"><link rel="stylesheet" href="{% static 'css/app.css' %}">{% block css %}{% endblock %}<link rel="stylesheet" href="{% static 'css/extra.css' %}"></head>
+<body class="appbody"><div class="app">{% include 'agri/_sidebar.html' %}
+<div class="main"><header class="top"><span></span><span class="user"><img src="{% static 'assets/images/' %}{{ current_user.avatar }}" alt="">{{ current_user.name }} ▾</span></header><main>
+{% include 'agri/_messages.html' %}
+{% block content %}{% endblock %}
+</main></div></div><script src="{% static 'js/app.js' %}"></script></body></html>

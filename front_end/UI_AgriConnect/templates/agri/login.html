@@ -1,0 +1,15 @@
+{% extends 'agri/base_auth.html' %}{% load static %}
+{% block title %}Se connecter{% endblock %}
+{% block css %}<link rel="stylesheet" href="{% static 'css/login.css' %}">{% endblock %}
+{% block content %}
+<h1>Se connecter</h1><p class="sub">Accédez à votre compte</p>
+{% include 'agri/_messages.html' %}
+{% for e in errors %}<p class="err">{{ e }}</p>{% endfor %}
+<form id="loginForm" method="post" novalidate>{% csrf_token %}
+<label for="email">Adresse e-mail</label><input id="email" name="email" type="email" value="{{ email }}" required><div class="err"></div>
+<label for="pwd">Mot de passe</label><input id="pwd" name="password" type="password" required><div class="err"></div>
+<div class="opts"><label class="chk"><input type="checkbox">Se souvenir de moi</label><a href="#">Mot de passe oublié ?</a></div>
+<button class="btn p full">Se connecter</button></form>
+<p class="or">Ou se connecter avec</p><div class="soc"><button type="button" aria-label="Google"><img src="{% static 'assets/images/google.png' %}" alt=""></button><button type="button" aria-label="Facebook"><img src="{% static 'assets/images/facebook.png' %}" alt=""></button></div>
+<p class="foot">Vous n'avez pas de compte ? <a href="{% url 'register' %}">Inscription</a></p>
+{% endblock %}
