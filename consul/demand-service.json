@@ -3,10 +3,10 @@
   "service": {
     "name": "demand-service",
     "id": "demand-service-1",
-    "address": "host.docker.internal",
+    "address": "agriconnect-demand",
     "port": 8005,
     "check": {
-      "http": "http://host.docker.internal:8005/health/",
+      "http": "http://agriconnect-demand:8005/health/",
       "interval": "10s",
       "timeout": "5s"
     }

@@ -3,10 +3,10 @@
   "service": {
     "name": "appointment-service",
     "id": "appointment-service-1",
-    "address": "host.docker.internal",
+    "address": "agriconnect-appointment",
     "port": 8003,
     "check": {
-      "http": "http://host.docker.internal:8003/health/",
+      "http": "http://agriconnect-appointment:8003/health/",
       "interval": "10s",
       "timeout": "5s"
     }

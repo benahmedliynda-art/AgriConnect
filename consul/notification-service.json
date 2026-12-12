@@ -3,10 +3,10 @@
   "service": {
     "name": "notification-service",
     "id": "notification-service-1",
-    "address": "host.docker.internal",
+    "address": "agriconnect-notification",
     "port": 8004,
     "check": {
-      "http": "http://host.docker.internal:8004/health/",
+      "http": "http://agriconnect-notification:8004/health/",
       "interval": "10s",
       "timeout": "5s"
     }

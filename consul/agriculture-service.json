@@ -3,10 +3,10 @@
   "service": {
     "name": "agriculture-service",
     "id": "agriculture-service-1",
-    "address": "host.docker.internal",
+    "address": "agriconnect-agriculture",
     "port": 8001,
     "check": {
-      "http": "http://host.docker.internal:8001/health/",
+      "http": "http://agriconnect-agriculture:8001/health/",
       "interval": "10s",
       "timeout": "5s"
     }

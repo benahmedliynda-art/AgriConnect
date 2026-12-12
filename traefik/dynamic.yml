@@ -72,24 +72,24 @@ http:
     auth:
       loadBalancer:
         servers:
-          - url: "http://host.docker.internal:8000"
+          - url: "http://agriconnect-auth:8000"
     agriculture:
       loadBalancer:
         servers:
-          - url: "http://host.docker.internal:8001"
+          - url: "http://agriconnect-agriculture:8001"
     response:
       loadBalancer:
         servers:
-          - url: "http://host.docker.internal:8002"
+          - url: "http://agriconnect-response:8002"
     appointment:
       loadBalancer:
         servers:
-          - url: "http://host.docker.internal:8003"
+          - url: "http://agriconnect-appointment:8003"
     notification:
       loadBalancer:
         servers:
-          - url: "http://host.docker.internal:8004"
+          - url: "http://agriconnect-notification:8004"
     demand:
       loadBalancer:
         servers:
-          - url: "http://host.docker.internal:8005"
+          - url: "http://agriconnect-demand:8005"

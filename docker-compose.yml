@@ -10,7 +10,7 @@ services:
     restart: unless-stopped
 
   rabbitmq:
-    image: rabbitmq:4-management
+    image: rabbitmq:3.13-management
     container_name: agriconnect-rabbitmq
     environment:
       RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:?RABBITMQ_USER is required}
@@ -21,6 +21,8 @@ services:
     volumes:
       - rabbitmq_data:/var/lib/rabbitmq
     restart: unless-stopped
+    security_opt:
+      - seccomp:unconfined
 
   traefik:
     image: traefik:v3.5

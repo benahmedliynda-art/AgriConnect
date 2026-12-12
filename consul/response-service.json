@@ -3,10 +3,10 @@
   "service": {
     "name": "response-service",
     "id": "response-service-1",
-    "address": "host.docker.internal",
+    "address": "agriconnect-response",
     "port": 8002,
     "check": {
-      "http": "http://host.docker.internal:8002/health/",
+      "http": "http://agriconnect-response:8002/health/",
       "interval": "10s",
       "timeout": "5s"
     }

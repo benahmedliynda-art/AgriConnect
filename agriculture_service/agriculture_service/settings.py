@@ -31,7 +31,7 @@ DEBUG = True
 ALLOWED_HOSTS = [
     '127.0.0.1',
     'localhost',
-    'host.docker.internal',
+    'host.docker.internal', 'agriconnect-agriculture',
 ]
 
 
