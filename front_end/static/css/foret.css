@@ -90,3 +90,9 @@ input[type=file]::file-selector-button{background:var(--light);color:var(--acc);
 .back-btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid var(--border);background:var(--panel);color:var(--dark);font-weight:600;font-size:.9rem;text-decoration:none}
 .back-btn:hover{border-color:var(--acc);color:var(--acc)}
 .box>.back-btn{margin-bottom:18px}
+
+/* Avatars avec initiales (à la place de l'image par défaut) */
+.av-init{display:grid;place-items:center;border-radius:50%;font-weight:700;letter-spacing:.02em;flex-shrink:0;user-select:none}
+.ec .av-init{width:74px;height:74px;margin:0 auto 10px;font-size:1.5rem;border:2px solid rgba(255,255,255,.08)}
+.av-init.big{width:96px;height:96px;font-size:1.9rem;float:left;margin:0 18px 10px 0}
+.av-init.sm{width:34px;height:34px;font-size:.8rem}
