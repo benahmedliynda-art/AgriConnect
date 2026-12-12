@@ -1,8 +1,8 @@
 {% load static %}<!DOCTYPE html>
 <html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{% block title %}{% endblock %} – AgriConnect</title>
-<link rel="stylesheet" href="{% static 'css/shared.css' %}"><link rel="stylesheet" href="{% static 'css/app.css' %}">{% block css %}{% endblock %}<link rel="stylesheet" href="{% static 'css/extra.css' %}"></head>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="{% static 'css/shared.css' %}"><link rel="stylesheet" href="{% static 'css/app.css' %}">{% block css %}{% endblock %}<link rel="stylesheet" href="{% static 'css/extra.css' %}"><link rel="stylesheet" href="{% static 'css/foret.css' %}"></head>
 <body class=""><div class="split"><div class="art"><img class="wl" src="{% static 'assets/icons/logo.svg' %}" alt=""><a class="logo" href="{% url 'home' %}"><span>AgriConnect</span></a><p>Cultivons ensemble<br>un avenir meilleur</p></div>
-<div class="form"><div class="box">
+<div class="form"><div class="box"><a class="back-btn" href="{% url 'home' %}">← Retour à l'accueil</a>
 {% block content %}{% endblock %}
 </div></div></div><script src="{% static 'js/app.js' %}"></script></body></html>

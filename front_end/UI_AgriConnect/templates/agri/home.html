@@ -1,51 +1,76 @@
 {% load static %}<!DOCTYPE html>
 <html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Accueil – AgriConnect</title>
-<link rel="stylesheet" href="{% static 'css/shared.css' %}"><link rel="stylesheet" href="{% static 'css/home.css' %}"><link rel="stylesheet" href="{% static 'css/extra.css' %}"></head>
-<body class="home">
-<header class="hd">
-  <a class="brand" href="{% url 'home' %}"><img src="{% static 'assets/images/logo-mark.png' %}" alt=""><span><b>AgriConnect</b><small>Ensemble pour une agriculture durable</small></span></a>
-  <nav aria-label="Navigation principale">
-    <a class="on" href="#top" aria-current="page">🏠 Accueil</a><a href="#about">À propos</a><a href="#services">Services</a><a href="#contact">Contact</a>
-  </nav>
-  <div class="hd-r"><button class="srch" aria-label="Rechercher">🔍</button>
-  {% if current_user %}<a class="btn p" href="{% if current_user.role == 'engineer' %}{% url 'engineer_dashboard' %}{% else %}{% url 'farmer_dashboard' %}{% endif %}">Mon espace</a><a class="btn" href="{% url 'logout' %}">Déconnexion</a>
-  {% else %}<a class="btn" href="{% url 'login' %}">Connexion</a><a class="btn p" href="{% url 'register' %}">Inscription</a>{% endif %}</div>
-</header>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/home.css' %}"></head>
+<body>
+{% if current_user %}{% if current_user.role == 'engineer' %}{% url 'engineer_dashboard' as espace %}{% else %}{% url 'farmer_dashboard' as espace %}{% endif %}{% endif %}
 
+<!-- Présentation avec barre de navigation -->
+<div class="wrap">
 <section class="hero" id="top">
-  <img class="leaves" src="{% static 'assets/images/leaves-left.png' %}" alt="">
-  <div class="hero-t">
-    <p class="big"><span>Agri</span><em>Connect</em></p>
-    <h1>Connecter les agriculteurs<br>aux ingénieurs agricoles</h1>
-    <p class="sub">Une plateforme pour trouver l'expertise agricole, poser vos questions et recevoir des conseils personnalisés.</p>
-    <div class="cta"><a class="btn p lg" href="{% url 'register' %}">Commencer →</a><button class="btn lg" id="vidBtn" type="button">▶ Voir la vidéo</button></div>
+  <img class="bg" src="{% static 'assets/images/hero-tracteur.jpg' %}" alt="">
+  <header class="nav">
+    <a class="brand" href="{% url 'home' %}"><i>✦</i>AgriConnect</a>
+    <nav aria-label="Navigation principale">
+      <a class="on" href="#top">Accueil</a><a href="#services">Services</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-r">
+    {% if current_user %}<a class="btn" href="{% url 'logout' %}">Déconnexion</a><a class="btn l" href="{{ espace }}">Mon espace</a>
+    {% else %}<a class="btn" href="{% url 'login' %}">Connexion</a><a class="btn l" href="{% url 'register' %}">Inscription</a>{% endif %}
+    </div>
+  </header>
+  <div class="hc">
+    <h1>L'expertise agricole,<br><span>à portée de main.</span></h1>
+    <p>Posez vos questions à des ingénieurs agricoles, recevez leurs conseils et planifiez une visite.</p>
+    <div class="row"><a class="btn l lg" href="{% url 'register' %}">Commencer maintenant</a><button class="btn lg" id="vidBtn" type="button">▶ Voir la vidéo</button></div>
   </div>
 </section>
+</div>
 
-<section class="feat" id="about" aria-label="Avantages">
-  <div><img src="{% static 'assets/images/icon-tractor.png' %}" alt=""><p>Trouver un ingénieur spécialisé</p></div>
-  <div><img src="{% static 'assets/images/icon-chat.png' %}" alt=""><p>Recevoir des recommandations</p></div>
-  <div><img src="{% static 'assets/images/icon-calendar.png' %}" alt=""><p>Gérer vos rendez-vous</p></div>
-  <div><img src="{% static 'assets/images/icon-bell.png' %}" alt=""><p>Être informé en temps réel</p></div>
-</section>
+<main>
+  <!-- Les 6 services -->
+  <section class="sec" id="services">
+    <span class="k">— Services</span>
+    <h2>Tout au même endroit.</h2>
+    <div class="grid">
+      <article class="c"><span class="ic">👤</span><h3>Compte</h3><p>Inscrivez-vous comme agriculteur ou ingénieur.</p></article>
+      <article class="c"><span class="ic">👩‍🔬</span><h3>Ingénieurs</h3><p>Trouvez un expert selon sa spécialité.</p></article>
+      <article class="c"><span class="ic">📩</span><h3>Demandes</h3><p>Envoyez votre problème avec une photo.</p></article>
+      <article class="c"><span class="ic">💬</span><h3>Recommandations</h3><p>Recevez la réponse de l'ingénieur.</p></article>
+      <article class="c"><span class="ic">📅</span><h3>Rendez-vous</h3><p>Confirmez ou annulez une visite.</p></article>
+      <article class="c"><span class="ic">🔔</span><h3>Notifications</h3><p>Soyez informé à chaque nouveauté.</p></article>
+    </div>
+  </section>
 
-<section id="services" class="svc">
-  <h2><span>Nos <b>services</b></span></h2>
-  <div class="cards">
-    <article><div class="th"><img src="{% static 'assets/images/svc-1.jpg' %}" alt="Jeunes plants dans la terre"></div><h3>Conseils agricoles</h3><p>Des solutions adaptées à vos besoins</p><a href="{% url 'register' %}">En savoir plus →</a></article>
-    <article><div class="th"><img src="{% static 'assets/images/svc-2.jpg' %}" alt="Serre agricole"></div><h3>Experts qualifiés</h3><p>Des ingénieurs à votre écoute</p><a href="{% url 'engineers' %}">En savoir plus →</a></article>
-    <article><div class="th"><img src="{% static 'assets/images/svc-3.jpg' %}" alt="Irrigation d'un champ"></div><h3>Rendez-vous en ligne</h3><p>Planifiez facilement vos rendez-vous</p><a href="{% url 'login' %}">En savoir plus →</a></article>
-    <article><div class="th"><img src="{% static 'assets/images/svc-4.jpg' %}" alt="Main tenant de la terre"></div><h3>Agriculture durable</h3><p>Ensemble pour un avenir vert</p><a href="#about">En savoir plus →</a></article>
-  </div>
-</section>
 
+  <!-- Appel à l'inscription -->
+  <section class="cta">
+    <h2>Rejoignez AgriConnect.</h2>
+    <div class="row"><a class="btn d" href="{% url 'register' %}">Je suis agriculteur</a><a class="btn o" href="{% url 'register' %}">Je suis ingénieur</a></div>
+  </section>
+</main>
+
+<!-- Grand pied de page -->
 <footer id="contact">
-  <a class="brand" href="{% url 'home' %}"><img src="{% static 'assets/images/footer-logo.png' %}" alt=""><span><b>AgriConnect</b><small>Ensemble pour une agriculture durable</small></span></a>
-  <nav><a href="#top">Accueil</a><a href="#about">À propos</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
-  <img class="soc" src="{% static 'assets/images/social.png' %}" alt="Facebook, YouTube, LinkedIn">
-  <p>Cultivons un avenir meilleur 🌱</p>
+  <div class="ft">
+    <div class="about">
+      <a class="brand" href="{% url 'home' %}"><i>✦</i>AgriConnect</a>
+      <p>La plateforme qui relie les agriculteurs algériens à des ingénieurs agricoles qualifiés : conseils, demandes d'aide et visites sur le terrain.</p>
+      <a class="btn l" href="{% url 'register' %}">Créer un compte gratuit</a>
+    </div>
+    <div><h4>Plateforme</h4><a href="#top">Accueil</a><a href="#services">Services</a><a href="{% url 'engineers' %}">Trouver un ingénieur</a></div>
+    <div><h4>Mon compte</h4><a href="{% url 'login' %}">Connexion</a><a href="{% url 'register' %}">Inscription</a>{% if current_user %}<a href="{{ espace }}">Mon espace</a>{% endif %}</div>
+    <div><h4>Contact</h4>
+      <p class="ci">✉️ <a href="mailto:contact@agriconnect.dz">contact@agriconnect.dz</a></p>
+      <p class="ci">📍 Algérie</p>
+      <p class="ci">🕘 Réponse des ingénieurs selon leurs disponibilités</p>
+    </div>
+  </div>
+  <div class="fb"><span>© 2026 AgriConnect. Tous droits réservés.</span><span>Cultivons un avenir meilleur 🌱</span></div>
 </footer>
+
 <dialog id="vid" aria-label="Vidéo de présentation"><button type="button" class="x" id="vidX" aria-label="Fermer">✕</button>
 <video id="vp" controls preload="none" src="{% static 'assets/video/presentation.mp4' %}"></video><p id="vmiss" hidden>La vidéo de présentation sera bientôt disponible.</p></dialog>
 <script>
@@ -54,12 +79,10 @@ document.getElementById("vidBtn").onclick=()=>{d.showModal();v.play().catch(()=>
 document.getElementById("vidX").onclick=()=>d.close();
 d.addEventListener("close",()=>v.pause());d.addEventListener("click",e=>{if(e.target===d)d.close()});
 v.addEventListener("error",()=>{v.hidden=true;m.hidden=false});
-</script>
-<script>
-const links=[...document.querySelectorAll(".hd nav a")],ids=["top","about","services","contact"];let forced=null;
-function setOn(id){links.forEach(a=>{const on=a.getAttribute("href")==="#"+id;a.classList.toggle("on",on);on?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current")})}
-function spy(){if(forced)return setOn(forced);let cur="top";const y=innerHeight*.5;ids.forEach(i=>{const el=document.getElementById(i);if(el&&el.getBoundingClientRect().top<=y)cur=i});setOn(cur)}
-addEventListener("scroll",spy,{passive:true});["wheel","touchmove","keydown"].forEach(e=>addEventListener(e,()=>{forced=null},{passive:true}));
-links.forEach(a=>a.addEventListener("click",()=>{forced=a.getAttribute("href").slice(1);setOn(forced)}));spy();
+// Lien actif dans le menu selon la section visible
+const links=[...document.querySelectorAll(".nav nav a")],ids=["top","services","contact"];
+function spy(){let cur="top";ids.forEach(i=>{const el=document.getElementById(i);if(el&&el.getBoundingClientRect().top<=innerHeight*.4)cur=i});
+links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+cur))}
+addEventListener("scroll",spy,{passive:true});spy();
 </script>
 </body></html>

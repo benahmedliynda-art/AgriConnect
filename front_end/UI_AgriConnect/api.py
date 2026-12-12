@@ -214,6 +214,7 @@ class Client:
     def _engineer(e):
         e["specialty_names"] = [s["name"] for s in e.get("specialties", [])]
         e["avatar"] = f"eng-{e['id'] % 3 + 1}.png"
+        e["photo_url"] = e.get("photo") or ""  # photo envoyée par l'ingénieur, sinon avatar par défaut
         return e
 
     def engineers(self, search="", specialty=""):
