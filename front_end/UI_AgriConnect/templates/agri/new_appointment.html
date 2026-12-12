@@ -1,0 +1,12 @@
+{% extends 'agri/base_app.html' %}{% load static %}
+{% block title %}Proposer un rendez-vous{% endblock %}
+{% block css %}<link rel="stylesheet" href="{% static 'css/send-request.css' %}">{% endblock %}
+{% block content %}
+<div class="prof"><div class="card pc"><h1>Proposer un rendez-vous</h1>
+<p class="sub">{{ farmer }} — <b>{{ demand.title }}</b></p>
+{% for e in errors %}<p class="err">{{ e }}</p>{% endfor %}
+<form method="post" novalidate>{% csrf_token %}
+<label for="dt">Date et heure *</label><input id="dt" type="datetime-local" name="date_time" value="{{ date_time }}" required>
+<label for="loc">Lieu *</label><input id="loc" name="location" value="{{ location }}" placeholder="Ex : Ferme de l'agriculteur, Sétif" required>
+<button class="btn p full" style="margin-top:14px">Proposer le rendez-vous</button></form></div><div class="pic" role="img" aria-label="Jeune plante"></div></div>
+{% endblock %}

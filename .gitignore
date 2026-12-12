@@ -221,3 +221,7 @@ __marimo__/
 # Django local files
 env/
 db.sqlite3
+
+.env
+*.jwt-backup
+*.import-backup

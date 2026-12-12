@@ -1,0 +1,1 @@
+{% for m in messages %}<p class="{% if m.level_tag == 'success' %}ok{% else %}err{% endif %} flash">{{ m }}</p>{% endfor %}

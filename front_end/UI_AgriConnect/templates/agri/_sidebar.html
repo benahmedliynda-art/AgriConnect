@@ -1,0 +1,16 @@
+{% load static %}{% with u=request.resolver_match.url_name %}
+<aside class="side"><a class="logo" href="{% url 'home' %}"><img src="{% static 'assets/icons/logo.svg' %}" alt=""><span>AgriConnect</span></a><nav aria-label="Menu">
+{% if current_user.role == 'engineer' %}
+<a href="{% url 'engineer_dashboard' %}"{% if u == 'engineer_dashboard' %} class="active" aria-current="page"{% endif %}><span aria-hidden="true">🏠</span>Tableau de bord</a>
+<a href="{% url 'engineer_dashboard' %}#demandes"><span aria-hidden="true">📋</span>Demandes</a>
+{% else %}
+<a href="{% url 'farmer_dashboard' %}"{% if u == 'farmer_dashboard' %} class="active" aria-current="page"{% endif %}><span aria-hidden="true">🏠</span>Tableau de bord</a>
+<a href="{% url 'engineers' %}"{% if u == 'engineers' or u == 'engineer_profile' %} class="active" aria-current="page"{% endif %}><span aria-hidden="true">🔍</span>Rechercher ingénieurs</a>
+<a href="{% url 'send_request' %}"{% if u == 'send_request' %} class="active" aria-current="page"{% endif %}><span aria-hidden="true">✉️</span>Envoyer une demande</a>
+<a href="{% url 'my_requests' %}"{% if u == 'my_requests' %} class="active" aria-current="page"{% endif %}><span aria-hidden="true">📋</span>Mes demandes</a>
+{% endif %}
+<a href="{% url 'recommendations' %}"{% if u == 'recommendations' %} class="active" aria-current="page"{% endif %}><span aria-hidden="true">💡</span>Mes recommandations</a>
+<a href="{% url 'appointments' %}"{% if u == 'appointments' %} class="active" aria-current="page"{% endif %}><span aria-hidden="true">📅</span>Mes rendez-vous</a>
+<a href="{% url 'notifications' %}"{% if u == 'notifications' %} class="active" aria-current="page"{% endif %}><span aria-hidden="true">🔔</span>Notifications</a>
+<a href="{% url 'logout' %}"><span aria-hidden="true">🚪</span>Déconnexion</a>
+</nav></aside>{% endwith %}

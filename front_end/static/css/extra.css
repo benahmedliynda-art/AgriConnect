@@ -1,0 +1,5 @@
+/* Ajouts liés à Django : messages flash et petits ajustements */
+.flash{margin:0 0 12px;padding:10px 14px;border-radius:10px;background:#E8F5E9}
+.flash.err{background:#FDECEA}
+.box>p.err{margin:0 0 8px}
+td small{color:#667085}

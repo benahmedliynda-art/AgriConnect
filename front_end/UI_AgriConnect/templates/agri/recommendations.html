@@ -1,0 +1,16 @@
+{% extends 'agri/base_app.html' %}{% load static %}
+{% block title %}Recommandations{% endblock %}
+{% block css %}<link rel="stylesheet" href="{% static 'css/recommendations.css' %}">{% endblock %}
+{% block content %}
+{% if current_user.role == 'engineer' %}
+<div class="phead"><div><h1>Mes réponses</h1><p>Les réponses et conseils que vous avez envoyés</p></div><img src="{% static 'assets/images/b-reco.jpg' %}" alt=""></div>
+{% for r in responses %}
+<div class="lrow"><img class="th" src="{% static 'assets/images/thumb-field.jpg' %}" alt=""><div class="g"><b>{{ r.demand_title }}</b><br>{{ r.content }}{% if r.recommendation %}<br><small>💡 {{ r.recommendation }}</small>{% endif %}<br><small>{{ r.created_at|date:"d/m/Y" }}</small></div></div>
+{% empty %}<p class="sub">Vous n'avez encore envoyé aucune réponse.</p>{% endfor %}
+{% else %}
+<div class="phead"><div><h1>Mes recommandations</h1><p>Les réponses de vos ingénieurs</p></div><img src="{% static 'assets/images/b-reco.jpg' %}" alt=""></div>
+{% for n in received %}
+<div class="lrow"><img class="th" src="{% static 'assets/images/thumb-field.jpg' %}" alt=""><div class="g"><b>{{ n.title }}</b><br>{{ n.message }}<br><small>{{ n.created_at|date:"d/m/Y" }}</small></div></div>
+{% empty %}<p class="sub">Aucune réponse reçue pour le moment.</p>{% endfor %}
+{% endif %}
+{% endblock %}

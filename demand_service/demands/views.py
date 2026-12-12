@@ -2,12 +2,44 @@
 import os
 import requests
 
-from rest_framework import viewsets
-from rest_framework.permissions import IsAuthenticated
+from rest_framework import viewsets, status
+from rest_framework.views import APIView
+from rest_framework.permissions import IsAuthenticated, AllowAny
+from rest_framework.response import Response
 from rest_framework.exceptions import PermissionDenied, ValidationError, APIException
 
 from .models import Demand
 from .serializers import DemandSerializer
+
+
+class InternalVerifyDemandView(APIView):
+    permission_classes = [AllowAny]
+    authentication_classes = []
+
+    def get(self, request, demand_id):
+        expected_token = os.environ.get("INTERNAL_SERVICE_TOKEN")
+        received_token = request.headers.get("X-Internal-Service-Token")
+
+        if not expected_token or received_token != expected_token:
+            return Response(
+                {"detail": "Invalid internal service token."},
+                status=status.HTTP_403_FORBIDDEN
+            )
+
+        try:
+            demand = Demand.objects.get(id=demand_id)
+        except Demand.DoesNotExist:
+            return Response(
+                {"detail": "Demand not found."},
+                status=status.HTTP_404_NOT_FOUND
+            )
+
+        return Response({
+            "id": demand.id,
+            "farmer_id": demand.farmer_id,
+            "engineer_id": demand.engineer_id,
+            "status": demand.status,
+        })
 
 
 class DemandViewSet(viewsets.ModelViewSet):

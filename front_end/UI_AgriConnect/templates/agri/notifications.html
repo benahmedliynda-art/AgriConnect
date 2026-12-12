@@ -1,0 +1,13 @@
+{% extends 'agri/base_app.html' %}{% load static %}
+{% block title %}Notifications{% endblock %}
+{% block css %}<link rel="stylesheet" href="{% static 'css/notifications.css' %}">{% endblock %}
+{% block content %}
+<div class="phead"><div><h1>Mes notifications</h1><p>Restez informé en temps réel</p></div><img src="{% static 'assets/images/b-notif.jpg' %}" alt=""></div>
+{% for n in notifications %}
+<div class="lrow nr{% if not n.is_read %} unread{% endif %}"><span class="ci">{% if n.notification_type == 'response' %}✅{% elif n.notification_type == 'appointment' %}📅{% else %}🔔{% endif %}</span>
+<span class="g"><b>{{ n.title }}</b><br>{{ n.message }}<br><small>{{ n.created_at|date:"d/m/Y H:i" }}</small></span>
+{% if not n.is_read %}<form method="post" action="{% url 'notification_read' n.id %}">{% csrf_token %}<button class="btn sm">Marquer comme lu</button></form>{% endif %}</div>
+{% empty %}
+<p class="sub">Aucune notification.</p>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends 'agri/base_app.html' %}{% load static %}
+{% block title %}Mes rendez-vous{% endblock %}
+{% block css %}<link rel="stylesheet" href="{% static 'css/appointments.css' %}">{% endblock %}
+{% block content %}
+<div class="phead"><div><h1>Mes rendez-vous</h1><p>Vos prochains rendez-vous</p></div><img src="{% static 'assets/images/b-rdv.jpg' %}" alt=""></div>
+{% for a in appointments %}
+<details class="lrow rd"><summary><span class="ci">📅</span><span class="g"><b>{{ a.date_time|date:"d/m/Y à H:i" }}</b><br><small>Avec {{ a.with_name }} — {{ a.location }}</small></span><span class="tag {{ a.status_class }}">{{ a.status_label }}</span><span class="v">Voir ›</span></summary>
+<p>Demande n°{{ a.demand_id }}</p>
+{% if a.status == 'pending' and current_user.role == 'farmer' %}
+<form method="post" action="{% url 'appointment_status' a.id %}" style="display:inline">{% csrf_token %}<input type="hidden" name="status" value="confirmed"><button class="btn sm p">Confirmer</button></form>
+{% endif %}
+{% if a.status != 'cancelled' %}
+<form method="post" action="{% url 'appointment_status' a.id %}" style="display:inline">{% csrf_token %}<input type="hidden" name="status" value="cancelled"><button class="btn sm" data-confirm="Annuler ce rendez-vous ?">Annuler</button></form>
+{% endif %}
+</details>
+{% empty %}
+<p class="sub">Aucun rendez-vous pour le moment.{% if current_user.role == 'engineer' %} Proposez-en un depuis une demande acceptée.{% endif %}</p>
+{% endfor %}
+{% endblock %}

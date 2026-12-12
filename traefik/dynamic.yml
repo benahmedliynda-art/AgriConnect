@@ -1,0 +1,95 @@
+http:
+  routers:
+    auth:
+      rule: "PathPrefix(`/auth`)"
+      entryPoints:
+        - web
+      middlewares:
+        - strip-auth
+      service: auth
+
+    agriculture:
+      rule: "PathPrefix(`/agriculture`)"
+      entryPoints:
+        - web
+      middlewares:
+        - strip-agriculture
+      service: agriculture
+
+    response:
+      rule: "PathPrefix(`/response`)"
+      entryPoints:
+        - web
+      middlewares:
+        - strip-response
+      service: response
+
+    appointment:
+      rule: "PathPrefix(`/appointment`)"
+      entryPoints:
+        - web
+      middlewares:
+        - strip-appointment
+      service: appointment
+
+    notification:
+      rule: "PathPrefix(`/notification`)"
+      entryPoints:
+        - web
+      middlewares:
+        - strip-notification
+      service: notification
+
+    demand:
+      rule: "PathPrefix(`/demand`)"
+      entryPoints:
+        - web
+      middlewares:
+        - strip-demand
+      service: demand
+
+  middlewares:
+    strip-auth:
+      stripPrefix:
+        prefixes: ["/auth"]
+    strip-agriculture:
+      stripPrefix:
+        prefixes: ["/agriculture"]
+    strip-response:
+      stripPrefix:
+        prefixes: ["/response"]
+    strip-appointment:
+      stripPrefix:
+        prefixes: ["/appointment"]
+    strip-notification:
+      stripPrefix:
+        prefixes: ["/notification"]
+    strip-demand:
+      stripPrefix:
+        prefixes: ["/demand"]
+
+  services:
+    auth:
+      loadBalancer:
+        servers:
+          - url: "http://host.docker.internal:8000"
+    agriculture:
+      loadBalancer:
+        servers:
+          - url: "http://host.docker.internal:8001"
+    response:
+      loadBalancer:
+        servers:
+          - url: "http://host.docker.internal:8002"
+    appointment:
+      loadBalancer:
+        servers:
+          - url: "http://host.docker.internal:8003"
+    notification:
+      loadBalancer:
+        servers:
+          - url: "http://host.docker.internal:8004"
+    demand:
+      loadBalancer:
+        servers:
+          - url: "http://host.docker.internal:8005"
