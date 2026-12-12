@@ -100,10 +100,8 @@ class ResponseViewSet(viewsets.ModelViewSet):
         # Publish notification through RabbitMQ
         try:
             publish_response_notification(notification_data)
-        except Exception:
-            raise APIException(
-                "Response saved, but notification could not be sent."
-            )
+        except Exception as e:
+            print(f"RabbitMQ notification failed: {e}", flush=True)
 
     def perform_update(self, serializer):
         if self.request.auth.get('role') != 'engineer':

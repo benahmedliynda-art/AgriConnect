@@ -32,7 +32,7 @@ DEBUG = True
 ALLOWED_HOSTS = [
     '127.0.0.1',
     'localhost',
-    'host.docker.internal', 'agriconnect-demand',
+    'host.docker.internal', 'agriconnect-demand', 'agriconnect-traefik',
 ]
 
 
