@@ -1,9 +1,15 @@
-{% load static %}<!DOCTYPE html>
+{% load static agri_tags %}<!DOCTYPE html>
 <html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{% block title %}{% endblock %} – AgriConnect</title>
-<link rel="stylesheet" href="{% static 'css/shared.css' %}"><link rel="stylesheet" href="{% static 'css/app.css' %}">{% block css %}{% endblock %}<link rel="stylesheet" href="{% static 'css/extra.css' %}"></head>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="{% static 'css/shared.css' %}"><link rel="stylesheet" href="{% static 'css/app.css' %}">{% block css %}{% endblock %}<link rel="stylesheet" href="{% static 'css/extra.css' %}"><link rel="stylesheet" href="{% static 'css/foret.css' %}"></head>
 <body class="appbody"><div class="app">{% include 'agri/_sidebar.html' %}
-<div class="main"><header class="top"><span></span><span class="user"><img src="{% static 'assets/images/' %}{{ current_user.avatar }}" alt="">{{ current_user.name }} ▾</span></header><main>
+<div class="main"><header class="top"><a class="back-btn" href="{% block back_url %}{% if current_user.role == 'engineer' %}{% url 'engineer_dashboard' %}{% else %}{% url 'farmer_dashboard' %}{% endif %}{% endblock %}" data-back>← Retour</a><span class="user"><span class="av-init sm" style="{{ current_user.name|avatar_style }}" aria-hidden="true">{{ current_user.name|initials }}</span>{{ current_user.name }} ▾</span></header><main>
 {% include 'agri/_messages.html' %}
 {% block content %}{% endblock %}
-</main></div></div><script src="{% static 'js/app.js' %}"></script></body></html>
+</main></div></div><script src="{% static 'js/app.js' %}"></script>
+<script>
+// Bouton « Retour » : revient à la page précédente du site, sinon au lien prévu
+document.querySelectorAll("[data-back]").forEach(a=>a.addEventListener("click",e=>{
+  if(document.referrer && new URL(document.referrer).origin===location.origin && history.length>1){e.preventDefault();history.back();}
+}));
+</script></body></html>

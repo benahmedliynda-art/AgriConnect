@@ -14,4 +14,14 @@
 <label for="pwd2">Confirmer le mot de passe</label><input id="pwd2" name="password2" type="password" required><div class="err"></div>
 <button class="btn p full">S'inscrire</button></form>
 <p class="foot">Déjà un compte ? <a href="{% url 'login' %}">Se connecter</a></p>
+<script>
+// Photo de gauche : agriculteur ou ingénieur selon le rôle choisi
+(function(){
+  const art=document.querySelector(".split .art"), txt=art&&art.querySelector("p");
+  const msg={farmer:"Posez vos questions<br>à des experts agricoles",engineer:"Partagez votre expertise<br>avec les agriculteurs"};
+  function show(){const r=document.querySelector('input[name="role"]:checked');if(!art||!r)return;
+    art.classList.remove("as-farmer","as-engineer");art.classList.add("as-"+r.value);if(txt)txt.innerHTML=msg[r.value];}
+  document.querySelectorAll('input[name="role"]').forEach(i=>i.addEventListener("change",show));show();
+})();
+</script>
 {% endblock %}

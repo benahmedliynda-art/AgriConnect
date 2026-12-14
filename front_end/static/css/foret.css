@@ -1,0 +1,98 @@
+/* AgriConnect – thème « Forêt » (sombre, vert émeraude) pour les pages connectées et l'authentification.
+   Chargé en dernier : il remplace les couleurs et formes des autres fichiers CSS. */
+:root{--green:#34D399;--dark:#E8F2EC;--light:rgba(52,211,153,.13);--text:#E8F2EC;--muted:#8BA597;--bg:#07110D;--border:rgba(255,255,255,.08);
+  --acc:#34D399;--acc-d:#10B981;--on-acc:#04120B;--panel:#0E1C16;--panel2:#13241C;--side:#0A1611}
+html{color-scheme:dark}
+body,body.appbody{font-family:Inter,system-ui,Arial,sans-serif;color:var(--text);background:var(--bg)}
+h1,h2,.stat b,.ec h3,.pc h1{font-family:"Inter Display",Inter,system-ui,sans-serif;color:var(--dark);font-weight:600;letter-spacing:-.02em}
+h1{font-size:2.1rem;line-height:1.15}h2{font-size:1.3rem}
+.sub,small,td small,.ec small,.lrow small,.row small{color:var(--muted)}
+a{color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc)}
+
+/* Barre latérale */
+.side{background:var(--side);border-right:1px solid var(--border);padding:24px 14px}
+.logo,.side .logo{color:var(--dark)}
+.side .logo img,.split .art .wl{filter:brightness(0) saturate(100%) invert(77%) sepia(32%) saturate(640%) hue-rotate(102deg)}
+.side nav a{color:var(--muted);border-radius:12px;padding:11px 14px}
+.side nav a:hover{background:rgba(255,255,255,.04);color:var(--dark)}
+.side nav a.active{background:var(--light);color:var(--acc);font-weight:600}
+
+/* Haut de page */
+.top{background:transparent;border-bottom:1px solid var(--border);padding:16px 32px}
+.user{background:var(--panel);border:1px solid var(--border);box-shadow:none;color:var(--dark)}
+main{padding:24px 32px 48px}
+
+/* Boutons */
+.btn{border-radius:999px;border:1px solid var(--border);color:var(--dark);background:var(--panel);font-weight:600;padding:11px 22px}
+.btn:hover{border-color:rgba(52,211,153,.4)}
+.btn.p{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.btn.p:hover{background:var(--acc-d);border-color:var(--acc-d)}
+.btn.blue{background:rgba(96,165,250,.14);color:#93C5FD;border-color:transparent}
+
+/* Cartes, tuiles, listes */
+.card,.stat,.tile,.lrow,.box{background:var(--panel);border:1px solid var(--border);border-radius:18px;box-shadow:none;color:var(--text)}
+.stat .ic,.tile span,.ci{background:var(--light);border-radius:14px}
+.stat b{color:var(--dark)}
+.tile:hover,.lrow:hover{border-color:rgba(52,211,153,.35);box-shadow:none}
+.phead>img,.wom{border-radius:18px;box-shadow:none}
+.unread{border-left:4px solid var(--acc);background:#10241B}
+.prof>.pic{border-radius:18px}
+
+/* Tableaux */
+table{background:var(--panel);border:1px solid var(--border);border-radius:18px}
+th{background:var(--panel2);color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-size:.75rem}
+th,td{border-bottom:1px solid var(--border)}
+td{color:var(--text)}
+
+/* Étiquettes de statut */
+.tag{background:var(--light);color:var(--acc)}
+.tag.wait{background:rgba(245,181,68,.14);color:#F5B544}
+.tag.prog{background:rgba(96,165,250,.14);color:#93C5FD}
+.tag.done{background:rgba(52,211,153,.14);color:var(--acc)}
+.tag.cancel{background:rgba(248,113,113,.14);color:#F87171}
+
+/* Formulaires */
+label{color:var(--dark)}
+input,select,textarea{border:1px solid var(--border);border-radius:12px;background:var(--panel2);color:var(--text)}
+input::placeholder,textarea::placeholder{color:#5F7769}
+input:focus,select:focus,textarea:focus{border-color:var(--acc);outline:none;box-shadow:0 0 0 3px rgba(52,211,153,.18)}
+option{background:var(--panel2);color:var(--text)}
+input[type=file]::file-selector-button{background:var(--light);color:var(--acc);border:0;border-radius:8px;padding:6px 12px;margin-right:10px;cursor:pointer}
+.err{color:#F87171}.ok{color:var(--acc)}
+.flash{background:rgba(52,211,153,.12);color:var(--acc);border-radius:14px}
+.flash.err{background:rgba(248,113,113,.12);color:#F87171}
+
+/* Connexion / inscription */
+.split .art{background:linear-gradient(rgba(7,17,13,.15),rgba(7,17,13,.85)),url(../assets/images/ingenieure-terrain.jpg) center 35%/cover;margin:16px;border-radius:28px;justify-content:flex-end;padding:48px}
+.split .art .logo{color:#fff}
+.split .art p{font-size:1.3rem;font-weight:500}
+.split .form{background:var(--bg)}
+.box{border-radius:24px;padding:34px;background:var(--panel)}
+.role label{border-radius:14px;border:1px solid var(--border);background:var(--panel2);color:var(--text)}
+.role input:checked+label{background:var(--light);border-color:var(--acc);color:var(--acc)}
+.soc button{border-color:var(--border);background:var(--panel2)}
+
+@media(max-width:800px){.side{border-right:0;border-bottom:1px solid var(--border)}.split .art{margin:10px;border-radius:22px;padding:28px}}
+
+/* Grandes photos à droite (envoyer une demande / profil ingénieur) */
+.prof>.pic.pic-serre{background:linear-gradient(rgba(7,17,13,.05),rgba(7,17,13,.35)),url(../assets/images/serre.jpg) center 65%/cover}
+.prof>.pic.pic-champ{background:linear-gradient(rgba(7,17,13,.05),rgba(7,17,13,.35)),url(../assets/images/arachide.jpg) center 60%/cover}
+
+/* Inscription : la photo change selon le rôle choisi */
+.split .art{transition:background-image .35s ease}
+.split .art.as-farmer{background-image:linear-gradient(rgba(7,17,13,.1),rgba(7,17,13,.85)),url(../assets/images/inscription-agriculteur.jpg);background-position:center 40%}
+.split .art.as-engineer{background-image:linear-gradient(rgba(7,17,13,.1),rgba(7,17,13,.85)),url(../assets/images/inscription-ingenieur.jpg);background-position:center 45%}
+.split .art{position:sticky;top:16px;height:calc(100vh - 32px);min-height:0}
+@media(max-width:800px){.split .art{position:static;height:auto;min-height:220px}}
+
+/* Bouton « Retour » présent sur toutes les pages */
+.back-btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid var(--border);background:var(--panel);color:var(--dark);font-weight:600;font-size:.9rem;text-decoration:none}
+.back-btn:hover{border-color:var(--acc);color:var(--acc)}
+.box>.back-btn{margin-bottom:18px}
+
+/* Avatars avec initiales (à la place de l'image par défaut) */
+.av-init{display:grid;place-items:center;border-radius:50%;font-weight:700;letter-spacing:.02em;flex-shrink:0;user-select:none}
+.ec .av-init{width:74px;height:74px;margin:0 auto 10px;font-size:1.5rem;border:2px solid rgba(255,255,255,.08)}
+.av-init.big{width:96px;height:96px;font-size:1.9rem;float:left;margin:0 18px 10px 0}
+.av-init.sm{width:34px;height:34px;font-size:.8rem}
